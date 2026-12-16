@@ -7,6 +7,7 @@ type LoadLocalesConfig =
 	| {
 			localeIDs?: string[];
 			repositoryName: string;
+			host?: string;
 			accessToken: string;
 			fetchFromRepository?: boolean;
 	  };
@@ -16,6 +17,7 @@ export const loadLocaleIDs = async (config: LoadLocalesConfig): Promise<string[]
 
 	if ("repositoryName" in config && config.fetchFromRepository) {
 		const client = prismic.createClient(config.repositoryName, {
+			host: config.host,
 			accessToken: config.accessToken,
 			fetch,
 		});

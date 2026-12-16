@@ -6,6 +6,14 @@ export const configSchema = z.object({
 	repositoryName: z.string().optional(),
 
 	/**
+	 * The Prismic host of the repository, such as `eu.prismic.io`. Models are fetched from
+	 * `customtypes.<host>` and locales from the repository's Document API on that host.
+	 *
+	 * @defaultValue `"prismic.io"`
+	 */
+	host: z.string().optional(),
+
+	/**
 	 * The access token for the Prismic repository. If the repository is private and
 	 * `locales.fetchFromRepository` is `true`, providing a token is required.
 	 */

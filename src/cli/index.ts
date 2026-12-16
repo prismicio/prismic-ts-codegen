@@ -97,6 +97,7 @@ const main = async () => {
 			const { customTypeModels, sharedSliceModels } = await loadModels({
 				localPaths: Array.isArray(config.models) ? config.models : config.models?.files,
 				repositoryName: config.repositoryName,
+				host: config.host,
 				customTypesAPIToken: config.customTypesAPIToken,
 				fetchFromRepository:
 					config.models &&
@@ -107,6 +108,7 @@ const main = async () => {
 			const localeIDs = await loadLocaleIDs({
 				localeIDs: Array.isArray(config.locales) ? config.locales : config.locales?.ids,
 				repositoryName: config.repositoryName,
+				host: config.host,
 				accessToken: config.accessToken,
 				fetchFromRepository:
 					config.locales &&

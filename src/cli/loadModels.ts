@@ -26,9 +26,11 @@ const readJSONFromGlob = async <T>(globs: string): Promise<T[]> => {
 
 const fetchCustomTypesAPI = async <T>(
 	path: string,
-	config: { repositoryName: string; customTypesAPIToken: string },
+	config: { repositoryName: string; host?: string; customTypesAPIToken: string },
 ): Promise<T[]> => {
-	const res = await fetch(new URL(path, "https://customtypes.prismic.io/"), {
+	const host = config.host ?? "prismic.io";
+	const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(host) ? "http" : "https";
+	const res = await fetch(new URL(path, `${protocol}://customtypes.${host}/`), {
 		headers: {
 			repository: config.repositoryName,
 			Authorization: `Bearer ${config.customTypesAPIToken}`,
@@ -51,6 +53,7 @@ type LoadModelsConfig =
 	| {
 			localPaths?: string[];
 			repositoryName: string;
+			host?: string;
 			customTypesAPIToken: string;
 			fetchFromRepository?: boolean;
 	  };
