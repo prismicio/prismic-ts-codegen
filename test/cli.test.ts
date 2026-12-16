@@ -31,11 +31,17 @@ const runCLI = async (config: Record<string, unknown>) => {
 		configPath,
 	]);
 
+	const exit = vi.spyOn(process, "exit").mockImplementation(() => undefined as never);
+	const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
 	vi.resetModules();
 	await import("../src/cli");
-	await vi.waitFor(() => expect(existsSync(output)).toBe(true));
+	await vi.waitFor(() => expect(existsSync(output) || exit.mock.calls.length > 0).toBe(true));
 
-	return fetch.mock.calls.map(([url]) => String(url)).sort();
+	return {
+		urls: fetch.mock.calls.map(([url]) => String(url)).sort(),
+		error: error.mock.calls.flat().join("\n"),
+	};
 };
 
 afterEach(() => {
@@ -50,7 +56,7 @@ it.each([
 	["wroom.test", "http://customtypes.wroom.test", "http://my-repo.cdn.wroom.test"],
 	["localhost:8080", "http://customtypes.localhost:8080", "http://my-repo.cdn.localhost:8080"],
 ])("fetches models and locales from host %s", async (host, customTypesAPI, documentAPI) => {
-	const urls = await runCLI({
+	const { urls } = await runCLI({
 		repositoryName: "my-repo",
 		host,
 		customTypesAPIToken: "token",
@@ -64,3 +70,18 @@ it.each([
 		`${documentAPI}/api/v2`,
 	]);
 });
+
+it.each(["https://eu.prismic.io", "eu.prismic.io/", ""])(
+	"rejects invalid host %j",
+	async (host) => {
+		const { urls, error } = await runCLI({
+			repositoryName: "my-repo",
+			host,
+			customTypesAPIToken: "token",
+			models: { fetchFromRepository: true },
+		});
+
+		expect(urls).toStrictEqual([]);
+		expect(error).toMatch("Use a host without a protocol or path");
+	},
+);

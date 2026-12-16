@@ -11,7 +11,12 @@ export const configSchema = z.object({
 	 *
 	 * @defaultValue `"prismic.io"`
 	 */
-	host: z.string().optional(),
+	host: z
+		.string()
+		.regex(/^[^/?#:@\s]+(:\d+)?$/, {
+			message: 'Use a host without a protocol or path, such as "prismic.io" or "eu.prismic.io".',
+		})
+		.optional(),
 
 	/**
 	 * The access token for the Prismic repository. If the repository is private and
