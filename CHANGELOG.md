@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://github.com/prismicio/prismic-ts-codegen/compare/v0.1.31...v0.2.0) (2026-12-17)
+
+
+### Features
+
+* support any Prismic host with the host option ([#122](https://github.com/prismicio/prismic-ts-codegen/issues/122)) ([24a96f0](https://github.com/prismicio/prismic-ts-codegen/commit/24a96f0e268adfc06b607ed7957387a1e65bf33e))
+
 ## [0.1.31](https://github.com/prismicio/prismic-ts-codegen/compare/v0.1.30...v0.1.31) (2026-10-08)
 
 
