@@ -13,7 +13,7 @@ export const configSchema = z.object({
 	 */
 	host: z
 		.string()
-		.regex(/^[^/?#:@\s]+(:\d+)?$/, {
+		.regex(/^[^/\\?#:@%\s]+(:\d+)?$/, {
 			message: 'Use a host without a protocol or path, such as "prismic.io" or "eu.prismic.io".',
 		})
 		.optional(),

@@ -3,6 +3,8 @@ import { readFileSync } from "fs";
 import type { CustomTypeModel, SharedSliceModel } from "@prismicio/client";
 import { glob } from "tinyglobby";
 
+import { getHostURL } from "./getHostURL";
+
 const isCustomTypeModel = (input: unknown): input is CustomTypeModel => {
 	return typeof input === "object" && input !== null && "json" in input;
 };
@@ -28,14 +30,15 @@ const fetchCustomTypesAPI = async <T>(
 	path: string,
 	config: { repositoryName: string; host?: string; customTypesAPIToken: string },
 ): Promise<T[]> => {
-	const host = config.host ?? "prismic.io";
-	const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(host) ? "http" : "https";
-	const res = await fetch(new URL(path, `${protocol}://customtypes.${host}/`), {
-		headers: {
-			repository: config.repositoryName,
-			Authorization: `Bearer ${config.customTypesAPIToken}`,
+	const res = await fetch(
+		new URL(path, `${getHostURL("customtypes", config.host ?? "prismic.io")}/`),
+		{
+			headers: {
+				repository: config.repositoryName,
+				Authorization: `Bearer ${config.customTypesAPIToken}`,
+			},
 		},
-	});
+	);
 
 	if (!res.ok) {
 		throw new Error(

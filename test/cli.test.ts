@@ -70,7 +70,7 @@ it.each([
 	]);
 });
 
-it.each(["https://eu.prismic.io", "eu.prismic.io/", ""])(
+it.each(["https://eu.prismic.io", "eu.prismic.io/", "eu.prismic.io\\", "eu%2Eprismic.io", ""])(
 	"rejects invalid host %j",
 	async (host) => {
 		const { urls, error } = await runCLI({

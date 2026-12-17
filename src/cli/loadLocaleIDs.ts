@@ -1,5 +1,7 @@
 import * as prismic from "@prismicio/client";
 
+import { getHostURL } from "./getHostURL";
+
 type LoadLocalesConfig =
 	| {
 			localeIDs?: string[];
@@ -16,8 +18,10 @@ export const loadLocaleIDs = async (config: LoadLocalesConfig): Promise<string[]
 	const localeIDs = new Set<string>(config.localeIDs || []);
 
 	if ("repositoryName" in config && config.fetchFromRepository) {
-		const client = prismic.createClient(config.repositoryName, {
-			host: config.host,
+		const repositoryNameOrEndpoint = config.host
+			? `${getHostURL(`${config.repositoryName}.cdn`, config.host)}/api/v2`
+			: config.repositoryName;
+		const client = prismic.createClient(repositoryNameOrEndpoint, {
 			accessToken: config.accessToken,
 			fetch,
 		});
