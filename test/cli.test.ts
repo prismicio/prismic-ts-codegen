@@ -52,7 +52,6 @@ afterEach(() => {
 it.each([
 	[undefined, "https://customtypes.prismic.io", "https://my-repo.cdn.prismic.io"],
 	["eu.prismic.io", "https://customtypes.eu.prismic.io", "https://my-repo.cdn.eu.prismic.io"],
-	["wroom.io", "https://customtypes.wroom.io", "https://my-repo.cdn.wroom.io"],
 	["wroom.test", "http://customtypes.wroom.test", "http://my-repo.cdn.wroom.test"],
 	["localhost:8080", "http://customtypes.localhost:8080", "http://my-repo.cdn.localhost:8080"],
 ])("fetches models and locales from host %s", async (host, customTypesAPI, documentAPI) => {

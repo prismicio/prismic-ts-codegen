@@ -70,12 +70,12 @@
 			"optional": true
 		}
 	},
-	"engines": {
-		"node": ">=22"
-	},
 	"overrides": {
 		"@prismicio/mock": {
 			"@prismicio/client": "$@prismicio/client"
 		}
+	},
+	"engines": {
+		"node": ">=22"
 	}
 }
