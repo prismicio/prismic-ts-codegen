@@ -77,6 +77,7 @@ import type { Config } from "prismic-ts-codegen";
 
 const config: Config = {
 	repositoryName: "nextjs-blog-demo",
+	host: "prismic.io", // Or another Prismic host, such as "eu.prismic.io".
 	accessToken: "abc123xyz345",
 	customTypesAPIToken: "abc123xyz345",
 
